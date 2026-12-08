@@ -62,7 +62,8 @@ list(
   ),
   tar_quarto(
     name = report,
-    path = "docs/report.qmd")
+    path = "docs/report.qmd"
+  )
 )
 
 # Run with the following command in the console:
