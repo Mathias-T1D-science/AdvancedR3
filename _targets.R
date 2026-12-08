@@ -5,7 +5,7 @@
 
 # Load packages required to define the pipeline:
 library(targets)
-# library(tarchetypes) # Load other packages as needed.
+library(tarchetypes)
 
 # Set target options:
 tar_option_set(
@@ -48,15 +48,25 @@ tar_option_set(
 tar_source()
 # tar_source("other_functions.R") # Source other scripts as needed.
 
-# Replace the target list below with your own:
 list(
+  # Notice here that a target that defines a file includes a third argument
+  # `format`, which will be explained shortly.
   tar_target(
-    name = data,
-    command = tibble(x = rnorm(100), y = rnorm(100))
-    # format = "qs" # Efficient storage for general data objects.
+    name = data_file,
+    command = "data/cv-risk.csv",
+    format = "file"
   ),
   tar_target(
-    name = model,
-    command = coefficients(lm(y ~ x, data = data))
-  )
+    name = CV_risk,
+    command = readr::read_csv(data_file, show_col_types = FALSE)
+  ),
+  tar_quarto(
+    name = report,
+    path = "docs/report.qmd")
 )
+
+# Run with the following command in the console:
+## targets::tar_make()
+
+# Run the following command to show visuel rep:
+## tar_visnetwork()
