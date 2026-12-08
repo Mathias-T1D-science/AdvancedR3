@@ -57,7 +57,7 @@ list(
     format = "file"
   ),
   tar_target(
-    name = CV_risk,
+    name = cv_risk,
     command = readr::read_csv(data_file, show_col_types = FALSE)
   ),
   tar_quarto(
