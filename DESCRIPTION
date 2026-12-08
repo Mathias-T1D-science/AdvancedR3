@@ -8,3 +8,6 @@ BugReports: https://github.com/Mathias-T1D-science/AdvancedR3/issues
 Imports: 
     fs,
     here
+Suggests: 
+    styler,
+    usethis
