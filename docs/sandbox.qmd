@@ -1,23 +1,16 @@
 ---
-title: "Draft Quarto document"
-author: "Mathias Jensen"
-format: html
+title: "Draft Quarto document" author: "Mathias Jensen" format: html
 ---
-
 ## Setup
-
 ```{r Setup}
 #| label: setup
 #| include: false
-
 library(tidyverse)
 library(targets)
 tar_config_set(store = here::here("_targets"))
 cv_risk <- tar_read(cv_risk)
 ```
-
 ## Making a table
-
 ```{r Table}
 cv_risk |>
   select(where(is.numeric)) |>
@@ -30,3 +23,10 @@ cv_risk |>
     )
   )
 ```
+
+```{r Run new function}
+create_table_descriptive_stats(targets::tar_read(cv_risk))
+```
+
+
+
