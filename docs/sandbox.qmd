@@ -61,3 +61,22 @@ create_table_descriptive_stats <- function(data) {
     ggplot2::facet_wrap(vars(name))
 }
 ```
+
+
+## Building up one model
+```{r}
+model <- outcome_death ~ score2_10y
+# str(model)
+# all.vars(model)
+
+data <- cv_risk
+subsetted_data <- data |>
+  dplyr::select(all.vars(model))
+
+trasformed_data <- subsetted_data |>
+  mutate(
+    across(
+      where(is.numeric), \(x) as.vector(scale(x))
+    )
+  )
+```
