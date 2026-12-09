@@ -2,7 +2,7 @@
 title: "Draft Quarto document" author: "Mathias Jensen" format: html
 ---
 ## Setup
-```{r Setup}
+```{r}
 #| label: setup
 #| include: false
 library(tidyverse)
@@ -38,4 +38,26 @@ cv_risk |>
   ) +
   geom_bar() +
   facet_wrap(vars(name))
+
+create_table_descriptive_stats(targets::tar_read(cv_risk))
+```
+
+
+```{r}
+#' Visualize counts of logical variables in the CV risk dataset.
+#'
+#' @param data The CV risk dataset.
+#'
+#' @returns A plot
+#'
+create_table_descriptive_stats <- function(data) {
+  data |>
+    dplyr::select(where(is.logical)) |>
+    tidyr::pivot_longer(everything()) |>
+    ggplot2::ggplot(
+      aes(x = value)
+    ) +
+    ggplot2::geom_bar() +
+    ggplot2::facet_wrap(vars(name))
+}
 ```
