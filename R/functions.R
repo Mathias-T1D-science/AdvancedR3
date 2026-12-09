@@ -33,3 +33,53 @@ create_plot_counts <- function(data) {
       y = "Count",
     )
 }
+
+
+#' Fit the model to the data and get the results.
+#'
+#' @param data The CV risk dataset.
+#' @param model The fitted model
+#'
+#' @returns A tibble of the results.
+#'
+fit_model <- function(data, model) {
+  subsetted_data <- data |>
+    dplyr::select(all.vars(model))
+
+  trasformed_data <- subsetted_data |>
+    dplyr::mutate(
+      dplyr::across(
+        where(is.numeric), \(x) as.vector(scale(x))
+      )
+    )
+
+  fitted_model <- glm(
+    formula = model,
+    data = trasformed_data,
+    family = binomial
+  )
+
+  fitted_model |>
+    broom::tidy(exponentiate = TRUE) |>
+    dplyr::mutate(
+      model = deparse(model, width.cutoff = 200), .before = everything()
+    )
+}
+
+
+#' fit_all_models from fit_model
+#'
+#' @param data The CV risk dataset.
+#'
+#' @returns
+#'
+fit_all_models <- function(data) {
+  list(
+    outcome_death ~ score2_10y,
+    outcome_death ~ ascvd_pce_10y
+  ) |>
+    purrr::map(
+      \(model) fit_model(data, model)
+    ) |>
+    purrr::list_rbind()
+}
