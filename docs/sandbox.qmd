@@ -63,7 +63,7 @@ create_table_descriptive_stats <- function(data) {
 ```
 
 
-## Building up one model
+## Subset and transformed data for model
 ```{r}
 model <- outcome_death ~ score2_10y
 # str(model)
@@ -78,5 +78,21 @@ trasformed_data <- subsetted_data |>
     across(
       where(is.numeric), \(x) as.vector(scale(x))
     )
+  )
+```
+
+## Subset and transformed data for model
+
+```{r}
+fitted_model <- glm(
+  formula = model,
+  data = trasformed_data,
+  family = binomial
+)
+
+fitted_model |>
+  broom::tidy(exponentiate = TRUE) |>
+  mutate(
+    model = deparse(model, width.cutoff = 200), .before = everything()
   )
 ```
