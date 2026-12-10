@@ -11,6 +11,7 @@ format: html
 #| include: false
 
 library("targets")
+library("tidyverse")
 tar_config_set(store = here::here("_targets"))
 cv_risk <- tar_read(cv_risk)
 ```
@@ -34,13 +35,25 @@ tar_read(table_descriptive_stats) |>
 tar_read(plot_counts)
 ```
 
-
 ##Results model fitting
+
 ```{r}
 #| label: tbl-model-results
 #| tbl-cap: "Results of the logistical regression models"
 
 tar_read(model_results) |>
-  knitr::kable()
+  mutate(
+    across(
+      where(is.numeric), 
+      \(x) round(x, digits = 2)),
+    estimate_se = glue::glue("{estimate} ({std.error})"), .after = model) |>
+  filter(str_detect(predictor, term)) |>
+  select(-term, -statistic, -p.value) |> 
+  rename(
+    "Outcome" = outcome,
+    "Predictor" = predictor,
+    "Model" = model,
+    "Estimate (SE)" = estimate_se)
 ```
+## Plot
 
