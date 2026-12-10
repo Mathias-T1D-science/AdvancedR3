@@ -55,5 +55,10 @@ tar_read(model_results) |>
     "Model" = model,
     "Estimate (SE)" = estimate_se)
 ```
-## Plot
+## Result: Model plot
+
+```{r}
+tar_read(plot_model_results)
+```
+
 
