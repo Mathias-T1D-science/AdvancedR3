@@ -14,6 +14,7 @@ Imports:
     knitr,
     purrr,
     quarto,
+    stringr,
     tarchetypes,
     targets,
     tidyr,
