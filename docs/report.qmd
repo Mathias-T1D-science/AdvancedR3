@@ -32,6 +32,15 @@ tar_read(table_descriptive_stats) |>
 #| fig-cap: "Counts of true/false in the CV risk dataset."
 
 tar_read(plot_counts)
+```
 
+
+##Results model fitting
+```{r}
+#| label: tbl-model-results
+#| tbl-cap: "Results of the logistical regression models"
+
+tar_read(model_results) |>
+  knitr::kable()
 ```
 

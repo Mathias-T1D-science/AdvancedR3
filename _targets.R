@@ -72,8 +72,12 @@ list(
     name = plot_counts,
     command = create_plot_counts(cv_risk)
   ),
+  tar_target(
+    name = model_results,
+    command = fit_all_models(cv_risk)
+  ),
   targets::tar_read(cv_risk) |>
-  fit_model(outcome_death ~ score2_10y)
+    fit_model(outcome_death ~ score2_10y)
 )
 
 # Run with the following command in the console:

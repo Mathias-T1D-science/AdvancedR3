@@ -140,26 +140,30 @@ data <- targets::tar_read(cv_risk)
 
 #' fit_all_models from fit_model
 #'
-#' @param data 
+#' @param data
 #'
 #' @returns
 #'
 fit_all_models <- function(data) {
-list(
-  outcome_death ~ score2_10y,
-  outcome_death ~ ascvd_pce_10y
-) |> 
-  purrr::map(
-    \(model) fit_model(data, model)
-  ) |> purrr::list_rbind()
+  list(
+    outcome_death ~ score2_10y,
+    outcome_death ~ ascvd_pce_10y
+  ) |>
+    purrr::map(
+      \(model) fit_model(data, model)
+    ) |>
+    purrr::list_rbind()
 }
 ```
 
 
-
+##Extracting info from formular
 
 ```{r}
-test: fit_all_models <- purrr::map(X to Z, \fitted_model(.x or data?)
-
+tar_read(model_results) |>
+  mutate(
+    outcome = stringr::word(model, 1),
+    predictor = stringr::word(model, 3),
+    .before = everything()
+  )
 ```
-
