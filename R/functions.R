@@ -94,3 +94,33 @@ fit_all_models <- function(data) {
       .before = tidyselect::everything()
     )
 }
+
+
+#'  Dot wisker plot
+#'
+#' @param results
+#'
+#' @returns
+#'
+create_plot_model_results <- function(results) {
+  results |>
+    dplyr::filter(stringr::str_detect(term, predictor)) |>
+    dplyr::mutate(
+      results = dplyr::case_when(
+      stringr::str_count(model, "\\w+") > 3 ~ "Adjusted model",
+      .default = "Unadjusted model"
+    )) |>
+    # Plot code here:
+    ggplot2::ggplot(
+      ggplot2::aes(
+        y = predictor,
+        x = estimate,
+        xmin = estimate - std.error,
+        xmax = estimate + std.error,
+        color = results
+      )
+    ) +
+    ggplot2::geom_pointrange(position = ggplot2::position_dodge(width = 0.5)) +
+    ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+    ggplot2::facet_grid(cols = ggplot2::vars(outcome))
+}
