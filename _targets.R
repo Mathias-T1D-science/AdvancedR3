@@ -76,6 +76,10 @@ list(
     name = model_results,
     command = fit_all_models(cv_risk)
   ),
+  tar_target(
+    name = plot_model_results,
+    command = create_plot_model_results(model_results)
+  ),
   targets::tar_read(cv_risk) |>
     fit_model(outcome_death ~ score2_10y)
 )
